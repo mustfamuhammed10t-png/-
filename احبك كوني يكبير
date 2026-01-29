@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>أحبك كوني</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    margin: 0;
+    background: linear-gradient(#6bd36b, #3a7d3a);
+    overflow: hidden;
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* النص الرئيسي */
+.title {
+    position: absolute;
+    top: 20%;
+    width: 100%;
+    text-align: center;
+    font-size: 48px;
+    color: #fff;
+    text-shadow: 4px 4px #000;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* حركة النص */
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* بلوكات */
+.block {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #7cfc00;
+    border: 4px solid #2f4f2f;
+    animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* سيف */
+.sword {
+    position: absolute;
+    width: 20px;
+    height: 120px;
+    background: silver;
+    border: 3px solid #444;
+    animation: swing 2s ease-in-out infinite;
+}
+
+.sword::after {
+    content: '';
+    position: absolute;
+    top: 90px;
+    left: -25px;
+    width: 70px;
+    height: 15px;
+    background: brown;
+}
+
+@keyframes swing {
+    0%,100% { transform: rotate(-20deg); }
+    50% { transform: rotate(20deg); }
+}
+
+/* قلوب */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: rise 4s linear infinite;
+}
+
+@keyframes rise {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-300px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">أحبك كوني 💚</div>
+
+<!-- بلوكات -->
+<div class="block" style="left:10%; bottom:10%;"></div>
+<div class="block" style="left:80%; bottom:15%;"></div>
+<div class="block" style="left:40%; bottom:5%;"></div>
+
+<!-- سيوف -->
+<div class="sword" style="left:15%; top:40%;"></div>
+<div class="sword" style="right:15%; top:45%;"></div>
+
+<script>
+// قلوب متحركة
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+}, 300);
+</script>
+
+</body>
+</html>
